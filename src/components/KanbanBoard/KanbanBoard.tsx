@@ -108,7 +108,9 @@ const KanbanBoard: React.FC = () => {
         const overIndex = tasks.findIndex((t) => t.id === overId);
         if (activeIndex < overIndex) return tasks;
         tasks[activeIndex].status = tasks[overIndex].status;
-        return arrayMove(tasks, activeIndex, overIndex);
+        const newArray = arrayMove(tasks, activeIndex, overIndex);
+        saveTasks(newArray);
+        return newArray;
       });
     }
 
@@ -131,7 +133,9 @@ const KanbanBoard: React.FC = () => {
 
         if (toColumnIndex < fromColumnIndex) return tasks;
         tasks[activeIndex].status = overId as Column['key'];
-        return arrayMove(tasks, activeIndex, activeIndex);
+        const newArray = arrayMove(tasks, activeIndex, activeIndex);
+        saveTasks(newArray);
+        return newArray;
       });
     }
   };
