@@ -7,7 +7,7 @@ import styles from './ColumnContainer.module.css';
 import TaskCard from '../TaskCard/TaskCard';
 
 const ColumnContainer: React.FC<ColumnContainerProps> = (props) => {
-  const { column, createTask, tasks, deleteTask, updateTask } = props;
+  const { column, createTask, tasks, deleteTask, updateTask, updateAssignee } = props;
 
   const tasksIds = useMemo(() => {
     return tasks.map((task) => task.id);
@@ -45,16 +45,19 @@ const ColumnContainer: React.FC<ColumnContainerProps> = (props) => {
               task={task}
               deleteTask={deleteTask}
               updateTask={updateTask}
+              updateAssignee={updateAssignee}
             />
           ))}
         </SortableContext>
       </div>
-      <button
-        className={styles.addButton}
-        onClick={() => createTask(column.key)}
-      >
-        Add task
-      </button>
+      {column.key === 'backlog' && (
+        <button
+          className={styles.addButton}
+          onClick={() => createTask(column.key)}
+        >
+          Add task
+        </button>
+      )}
     </div>
   );
 };

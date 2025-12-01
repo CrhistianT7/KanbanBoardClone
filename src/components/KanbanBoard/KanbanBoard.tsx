@@ -33,7 +33,6 @@ const KanbanBoard: React.FC = () => {
       title: 'title sample',
       description: 'description sample',
       status: columnKey,
-      assignee: USERS[0], //TODO: improve initial user assignament
       createdAt: Date.now().toString()
     };
 
@@ -51,6 +50,16 @@ const KanbanBoard: React.FC = () => {
     const newTasks = tasks.map((task) => {
       if (task.id !== id) return task;
       return { ...task, description };
+    });
+
+    setTasks(newTasks);
+    saveTasks(newTasks);
+  };
+
+  const updateAssignee = (id: Task['id'], assignee?: Task['assignee']) => {
+    const newTasks = tasks.map((task) => {
+      if (task.id !== id) return task;
+      return { ...task, assignee };
     });
 
     setTasks(newTasks);
@@ -153,6 +162,7 @@ const KanbanBoard: React.FC = () => {
                 tasks={tasks.filter((task) => task.status === column.key)}
                 deleteTask={deleteTask}
                 updateTask={updateTask}
+                updateAssignee={updateAssignee}
               />
             ))}
           </SortableContext>
@@ -166,6 +176,7 @@ const KanbanBoard: React.FC = () => {
                 tasks={tasks.filter((task) => task.status === activeColumn.key)}
                 deleteTask={deleteTask}
                 updateTask={updateTask}
+                updateAssignee={updateAssignee}
               />
             )}
             {activeTask && (
@@ -173,6 +184,7 @@ const KanbanBoard: React.FC = () => {
                 task={activeTask}
                 deleteTask={deleteTask}
                 updateTask={updateTask}
+                updateAssignee={updateAssignee}
               />
             )}
           </DragOverlay>,
