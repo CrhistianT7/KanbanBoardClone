@@ -1,0 +1,26 @@
+.mainContainer {
+  padding: 24px;
+}
+
+.columnContainer {
+  display: flex;
+  gap: 16px;
+  padding: 16px;
+}
+
+.usersContainer {
+  display: flex;
+  gap: 24px;
+}
+
+.user {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+.userChip {
+  background-color: #d9d9d9;
+  padding: 4px 8px;
+  border-radius: 12px;
+}

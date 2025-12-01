@@ -1,5 +1,7 @@
+import KanbanBoard from './components/KanbanBoard/KanbanBoard';
+
 function App() {
-  return <>Hello</>;
+  return <KanbanBoard />;
 }
 
 export default App;

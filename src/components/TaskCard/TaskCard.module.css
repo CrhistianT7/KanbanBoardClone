@@ -1,0 +1,42 @@
+.container {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: grab;
+  height: 100px;
+}
+
+.deleteButton {
+  color: #ff4d4f;
+  font-weight: bold;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.deleteButton:hover {
+  opacity: 1;
+}
+
+.editArea {
+  width: 100%;
+  min-width: 100%;
+  resize: none;
+  height: 90%;
+}
+
+.editArea:focus {
+  outline: none;
+}
+
+.taskDescription {
+  height: 90%;
+  width: 100%;
+  min-width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  white-space: pre-wrap;
+}
