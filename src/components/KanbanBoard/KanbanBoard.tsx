@@ -109,6 +109,18 @@ const KanbanBoard: React.FC = () => {
     if (isActiveATask && isOverAColumn) {
       setTasks((tasks) => {
         const activeIndex = tasks.findIndex((t) => t.id === activeId);
+        if (activeIndex < 0) return tasks;
+
+        const currentStatus = tasks[activeIndex].status;
+        const fromColumnIndex = COLUMNS.findIndex(
+          (col) => col.key === currentStatus
+        );
+        const toColumnIndex = COLUMNS.findIndex(
+          (col) => col.key === (overId as Column['key'])
+        );
+        if (toColumnIndex < 0 || fromColumnIndex < 0) return tasks;
+
+        if (toColumnIndex < fromColumnIndex) return tasks;
         tasks[activeIndex].status = overId as Column['key'];
         return arrayMove(tasks, activeIndex, activeIndex);
       });
